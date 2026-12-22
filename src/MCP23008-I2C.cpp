@@ -5,7 +5,7 @@
  * @version 1.2.1
  * @brief   MCP23008 Function and Class Definitions
  * @see     https://github.com/hasenradball/MCP23008-I2C
- * 
+ *
  */
 
 #include "MCP23008-I2C.h"
@@ -222,19 +222,19 @@ int MCP23008::setInterrupt(uint8_t pin, uint8_t mode) const {
       intcon &= ~(1 << pin);
    }
    else {
-      int8_t defval = readReg(MCP23008_DEFVAL_REG);
-      if (defval < 0) {
-         return defval;
+      int8_t defaultValue = readReg(MCP23008_DEFVAL_REG);
+      if (defaultValue < 0) {
+         return defaultValue;
       }
       if (mode == RISING) {
          intcon |= (1 << pin);
-         defval &= ~(1 << pin);  // RISING == compare to 0
+         defaultValue &= ~(1 << pin);  // LOW -> HIGH ==> compare to 0
       }
       else if (mode == FALLING) {
          intcon |= (1 << pin);
-         defval |= ~(1 << pin);  // FALLING == compare to 1
+         defaultValue |= (1 << pin);  // HIGH -> LOW ==> compare to 1
       }
-      if ((state = writeReg(MCP23008_DEFVAL_REG, defval)) < 0) {
+      if ((state = writeReg(MCP23008_DEFVAL_REG, defaultValue)) < 0) {
          return state;
       }
    }
@@ -296,19 +296,6 @@ int MCP23008::getInterruptPolarity() const {
    return 0;
 }
 
-/* rename member functions
-bool MCP23008::MCP23008::enableControlRegister(uint8_t mask) {
-   uint8_t reg = readReg(MCP23008_IOCON_REG);
-   reg |= mask;
-   return writeReg(MCP23008_IOCON_REG, reg);
-}
-
-bool MCP23008::MCP23008::disableControlRegister(uint8_t mask) {
-   uint8_t reg = readReg(MCP23008_IOCON_REG);
-   reg &= ~mask;
-   return writeReg(MCP23008_IOCON_REG, reg);
-}
-*/
 
 int8_t MCP23008::writeReg(uint8_t regAddress, uint8_t value) const {
    _wire->beginTransmission(_address);
