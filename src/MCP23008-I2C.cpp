@@ -1,8 +1,5 @@
 /**
- * @file    MCP23008-I2c.cpp
  * @author  Frank Häfele
- * @date    14.01.2026
- * @version 1.2.1
  * @brief   MCP23008 Function and Class Definitions
  * @see     https://github.com/hasenradball/MCP23008-I2C
  *
