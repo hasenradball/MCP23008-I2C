@@ -210,6 +210,12 @@ int MCP23008::setInterrupt(uint8_t pin, uint8_t mode) const {
    if (pin > 7) {
       return MCP23008_ERROR_PIN;
    }
+   if (     mode != CHANGE
+         && mode != FALLING
+         && mode != RISING) {
+         return MCP23008_ERROR_MODE;
+      }
+
    int8_t intcon = readReg(MCP23008_INTCON_REG);
    if (intcon < 0) {
       return intcon;

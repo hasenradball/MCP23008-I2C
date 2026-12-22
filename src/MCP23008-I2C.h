@@ -46,6 +46,12 @@ namespace MCP23008_I2C {
   constexpr int8_t MCP23008_ERROR_VALUE        {-3};
 
   /**
+   * @brief constant which states that there was an error regarding a wrong mode value
+   *
+   */
+  constexpr int8_t MCP23008_ERROR_MODE         {-4};
+
+  /**
    * @brief Class MCP23008
    *
    */
